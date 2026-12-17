@@ -1,18 +1,18 @@
 # 🧬 Master Trader — Genome Population Report
 
-*Generated 2026-12-16 16:35 UTC · source `/home/runner/work/master-trader/master-trader/var/mt.db`*
+*Generated 2026-12-17 04:52 UTC · source `/home/runner/work/master-trader/master-trader/var/mt.db`*
 
 ## 1 · Executive summary
 
 | | |
 |---|---|
-| Genomes generated & tested | **140,390** |
-| Deflated-Sharpe trial count (raw N) | **781,417** *(evals 140,390 + 641,027 screened)* |
-| **Effective** independent trials (N_eff) | **910,810** *(ρ̄=0.05555158073279913 — the bar the DSR actually uses)* |
-| Admitted to archive | **10224** |
-| Rejected | **130,166** (92.7%) |
+| Genomes generated & tested | **140,569** |
+| Deflated-Sharpe trial count (raw N) | **781,834** *(evals 140,569 + 641,265 screened)* |
+| **Effective** independent trials (N_eff) | **901,776** *(ρ̄=0.06020726709059697 — the bar the DSR actually uses)* |
+| Admitted to archive | **10251** |
+| Rejected | **130,318** (92.7%) |
 | Distinct families explored | **31** |
-| Lessons accumulated | **270,109** |
+| Lessons accumulated | **270,178** |
 | Best DSR-z | **+1.503** vs bar 1.645 — below the bar |
 
 **How to read `DSR-z`:** `0` = the luck bar (what the best of N random trials would score); **`1.645` = statistically significant at p<0.05.** Higher is better; it is the single number that says how close the search is to a genuine edge.
@@ -216,15 +216,15 @@ Each candidate is killed by the **first** gate it fails. Cheap gates run first.
 
 | gate | genomes killed | share | what it means |
 |---|---:|---:|---|
-| `—` | 90,317 | 64.3% | — |
-| `GS_screen` | 19,754 | 14.1% | — |
-| `ADMITTED` | 10,224 | 7.3% | **cleared every gate** |
-| `G1_sanity` | 7,435 | 5.3% | degenerate / too few periods, or one period dominates P&L |
-| `G0_eval` | 6,622 | 4.7% | did not produce a valid backtest |
-| `G3_cpcv_pbo` | 2,871 | 2.0% | parameter tuning overfit (high PBO) |
+| `—` | 90,301 | 64.2% | — |
+| `GS_screen` | 19,824 | 14.1% | — |
+| `ADMITTED` | 10,251 | 7.3% | **cleared every gate** |
+| `G1_sanity` | 7,466 | 5.3% | degenerate / too few periods, or one period dominates P&L |
+| `G0_eval` | 6,679 | 4.8% | did not produce a valid backtest |
+| `G3_cpcv_pbo` | 2,881 | 2.0% | parameter tuning overfit (high PBO) |
 | `G9_plateau` | 1,599 | 1.1% | — |
 | `G5_robustness` | 1,197 | 0.9% | bootstrap tail drawdown too large |
-| `G8_orthogonality` | 351 | 0.3% | duplicates an existing archive member |
+| `G8_orthogonality` | 351 | 0.2% | duplicates an existing archive member |
 | `G2_oos` | 20 | 0.0% | shines in-sample, decays out-of-sample |
 
 ---
@@ -238,85 +238,85 @@ Each candidate is killed by the **first** gate it fails. Cheap gates run first.
 
 | market | genomes | admitted | best DSR-z | vs bar (1.645) |
 |---|---:|---:|---:|---|
-| `crypto` | 45628 | 3023 | 1.50 | ████████████████·· |
-| `xau` | 47810 | 5516 | 0.76 | ████████·········· |
-| `fx` | 46952 | 1685 | 0.32 | ███··············· |
+| `crypto` | 45692 | 3050 | 1.50 | ████████████████·· |
+| `xau` | 47855 | 5516 | 0.76 | ████████·········· |
+| `fx` | 47022 | 1685 | 0.32 | ███··············· |
 
 ### 4.2 By phenotype
 **Execution style**
 
 | phenotype | genomes | admitted | best DSR-z | vs bar (1.645) |
 |---|---:|---:|---:|---|
-| `cross_sectional` | 113911 | 4751 | 1.50 | ████████████████·· |
-| `directional` | 26479 | 5473 | 0.76 | ████████·········· |
+| `cross_sectional` | 114068 | 4778 | 1.50 | ████████████████·· |
+| `directional` | 26501 | 5473 | 0.76 | ████████·········· |
 
 ### 4.3 By generation engine
 **Engine**
 
 | engine | genomes | admitted | best DSR-z | vs bar (1.645) |
 |---|---:|---:|---:|---|
-| `evo` | 78831 | 10205 | 1.50 | ████████████████·· |
-| `llm` | 16573 | 12 | 1.35 | ███████████████··· |
-| `template` | 10351 | 0 | 0.31 | ███··············· |
-| `random` | 18254 | 5 | -0.67 | ·················· |
-| `miner` | 16381 | 2 | -1.00 | ·················· |
+| `evo` | 78924 | 10232 | 1.50 | ████████████████·· |
+| `llm` | 16582 | 12 | 1.35 | ███████████████··· |
+| `template` | 10353 | 0 | 0.31 | ███··············· |
+| `random` | 18297 | 5 | -0.67 | ·················· |
+| `miner` | 16413 | 2 | -1.00 | ·················· |
 
 ### 4.4 By regime conditioning
 **Regime**
 
 | regime | genomes | admitted | best DSR-z | vs bar (1.645) |
 |---|---:|---:|---:|---|
-| `all` | 71769 | 3564 | 1.50 | ████████████████·· |
-| `low_vol` | 26792 | 5788 | 0.76 | ████████·········· |
-| `trend` | 9734 | 118 | 0.58 | ██████············ |
-| `chop` | 23097 | 708 | 0.22 | ██················ |
-| `high_vol` | 8998 | 46 | -0.37 | ·················· |
+| `all` | 71878 | 3591 | 1.50 | ████████████████·· |
+| `low_vol` | 26812 | 5788 | 0.76 | ████████·········· |
+| `trend` | 9754 | 118 | 0.58 | ██████············ |
+| `chop` | 23111 | 708 | 0.22 | ██················ |
+| `high_vol` | 9014 | 46 | -0.37 | ·················· |
 
 ### 4.5 By position sizing
 **Sizing**
 
 | sizing op | genomes | admitted | best DSR-z | vs bar (1.645) |
 |---|---:|---:|---:|---|
-| `rank_bucket` | 104736 | 5793 | 1.50 | ████████████████·· |
-| `kelly_fraction` | 4462 | 9 | 0.85 | █████████········· |
-| `fixed_fractional` | 19896 | 4402 | 0.76 | ████████·········· |
-| `vol_target` | 5980 | 10 | -0.01 | ·················· |
-| `atr_scaled` | 5316 | 10 | -1.56 | ·················· |
+| `rank_bucket` | 104872 | 5820 | 1.50 | ████████████████·· |
+| `kelly_fraction` | 4475 | 9 | 0.85 | █████████········· |
+| `fixed_fractional` | 19906 | 4402 | 0.76 | ████████·········· |
+| `vol_target` | 5990 | 10 | -0.01 | ·················· |
+| `atr_scaled` | 5326 | 10 | -1.56 | ·················· |
 
 ### 4.6 By strategy family — all 31 explored
 **Family (ranked by best DSR-z)**
 
 | family | genomes | admitted | best DSR-z | vs bar (1.645) |
 |---|---:|---:|---:|---|
-| `microstructure` | 14928 | 2666 | 1.50 | ████████████████·· |
-| `liquidity` | 14695 | 2660 | 1.50 | ████████████████·· |
-| `macro` | 21802 | 2027 | 1.38 | ███████████████··· |
-| `regime` | 5786 | 1191 | 1.38 | ███████████████··· |
-| `rates` | 3630 | 577 | 1.38 | ███████████████··· |
-| `momentum` | 21889 | 1895 | 0.86 | █████████········· |
-| `trend` | 10673 | 1189 | 0.86 | █████████········· |
-| `auction_market_theory` | 7358 | 1265 | 0.85 | █████████········· |
+| `microstructure` | 14965 | 2690 | 1.50 | ████████████████·· |
+| `liquidity` | 14732 | 2684 | 1.50 | ████████████████·· |
+| `macro` | 21809 | 2028 | 1.38 | ███████████████··· |
+| `regime` | 5789 | 1191 | 1.38 | ███████████████··· |
+| `rates` | 3633 | 577 | 1.38 | ███████████████··· |
+| `momentum` | 21905 | 1894 | 0.86 | █████████········· |
+| `trend` | 10684 | 1189 | 0.86 | █████████········· |
+| `auction_market_theory` | 7359 | 1265 | 0.85 | █████████········· |
 | `market_profile` | 5069 | 1046 | 0.85 | █████████········· |
-| `volatility` | 14438 | 3067 | 0.76 | ████████·········· |
-| `statistical` | 13983 | 4299 | 0.76 | ████████·········· |
-| `mean_reversion` | 10552 | 3821 | 0.76 | ████████·········· |
+| `volatility` | 14448 | 3067 | 0.76 | ████████·········· |
+| `statistical` | 13987 | 4299 | 0.76 | ████████·········· |
+| `mean_reversion` | 10559 | 3821 | 0.76 | ████████·········· |
 | `ict` | 4643 | 1049 | 0.75 | ████████·········· |
 | `smc` | 4643 | 1049 | 0.75 | ████████·········· |
-| `positioning` | 19017 | 1667 | 0.60 | ███████··········· |
+| `positioning` | 19021 | 1668 | 0.60 | ███████··········· |
 | `ml_derived` | 3463 | 972 | 0.60 | ███████··········· |
-| `mixed` | 67895 | 1026 | 0.58 | ██████············ |
+| `mixed` | 67997 | 1029 | 0.58 | ██████············ |
 | `order_flow` | 1893 | 94 | 0.55 | ██████············ |
 | `cross_asset` | 601 | 121 | 0.53 | ██████············ |
 | `intermarket` | 590 | 121 | 0.53 | ██████············ |
-| `pattern` | 6896 | 330 | 0.46 | █████············· |
-| `breakout` | 6871 | 330 | 0.46 | █████············· |
-| `oscillator` | 11924 | 256 | 0.40 | ████·············· |
+| `pattern` | 6900 | 330 | 0.46 | █████············· |
+| `breakout` | 6875 | 330 | 0.46 | █████············· |
+| `oscillator` | 11942 | 256 | 0.40 | ████·············· |
 | `event` | 561 | 125 | 0.12 | █················· |
-| `volume` | 4622 | 462 | 0.03 | ·················· |
+| `volume` | 4627 | 462 | 0.03 | ·················· |
 | `volume_profile` | 1713 | 66 | -0.16 | ·················· |
 | `crypto` | 878 | 157 | -0.30 | ·················· |
 | `funding` | 878 | 157 | -0.30 | ·················· |
-| `persistence` | 1831 | 20 | -0.51 | ·················· |
+| `persistence` | 1833 | 20 | -0.51 | ·················· |
 | `calendar` | 10 | 0 | -1.69 | ·················· |
 | `sentiment` | 5 | 0 | — | ·················· |
 
@@ -376,23 +376,23 @@ Each candidate is killed by the **first** gate it fails. Cheap gates run first.
 | `xau:intraday:trade:long:chop` | xau | 0.580 |
 | `crypto:intraday:trade:short:all` | crypto | 0.555 |
 
-## 6 · Lessons library (270,109)
+## 6 · Lessons library (270,178)
 
-- ×13 — [GS_screen] fvg_gap+interaction+intx_05be4188+intx_05c16a60+intx_137ddd7b+intx_16aa9ad2+intx_16e5ef70+intx_18a73f53+intx_1
+- ×14 — [GS_screen] fvg_gap+interaction+intx_05be4188+intx_05c16a60+intx_137ddd7b+intx_16aa9ad2+intx_16e5ef70+intx_18a73f53+intx_1
+- ×10 — [GS_screen] mean_reversion+momentum+oscillator+volatility (cross_sectional) — raw predictive strength too weak to clear th
+- ×9 — [PASS] interaction+intx_027d6108+intx_127f489e+intx_19da4d06+intx_3c9936f1+intx_423d0139+intx_534e97a9+intx_54f2d978+
 - ×9 — [PASS] interaction+intx_127f489e+intx_19da4d06+intx_3c9936f1+intx_423d0139+intx_54b0e915+intx_54f2d978+intx_5fc6b932+
-- ×9 — [GS_screen] mean_reversion+momentum+oscillator+volatility (cross_sectional) — raw predictive strength too weak to clear th
-- ×9 — [PASS] interaction+intx_6d4b9c91+intx_feb85b64+liquidity+microstructure+mined on a cross_sectional book promoted to t
 - ×8 — [PASS] interaction+intx_127f489e+intx_423d0139+intx_54f2d978+intx_5fc6b932+intx_7d2fa564+intx_cb697dc2+intx_d4bd07f3+
+- ×7 — [PASS] interaction+intx_6d4b9c91+intx_feb85b64+liquidity+microstructure+mined on a cross_sectional book promoted to t
 - ×7 — [PASS] interaction+intx_127f489e+intx_19da4d06+intx_3c9936f1+intx_423d0139+intx_534e97a9+intx_54f2d978+intx_5fc6b932+
 - ×6 — [GS_screen] liquidity+macro+microstructure+rates+regime (cross_sectional) — raw predictive strength too weak to clear the 
-- ×6 — [PASS] interaction+intx_027d6108+intx_127f489e+intx_19da4d06+intx_3c9936f1+intx_423d0139+intx_534e97a9+intx_54f2d978+
-- ×6 — [PASS] interaction+intx_127f489e+intx_19da4d06+intx_24f77f0f+intx_3c9936f1+intx_423d0139+intx_54f2d978+intx_5fc6b932+
+- ×5 — [PASS] interaction+intx_127f489e+intx_19da4d06+intx_3c9936f1+intx_423d0139+intx_5fc6b932+intx_7d2fa564+intx_a5397141+
 - ×5 — [PASS] liquidity+microstructure on a cross_sectional book promoted to the candidate pool
-- ×4 — [PASS] interaction+intx_127f489e+intx_19da4d06+intx_3c9936f1+intx_423d0139+intx_5fc6b932+intx_7d2fa564+intx_a5397141+
+- ×4 — [PASS] interaction+intx_127f489e+intx_19da4d06+intx_3141647c+intx_3c9936f1+intx_423d0139+intx_4e2e2dcd+intx_54b0e915+
+- ×4 — [PASS] interaction+intx_027d6108+intx_127f489e+intx_18ff0675+intx_19da4d06+intx_3c9936f1+intx_423d0139+intx_4dcc2242+
 - ×4 — [GS_screen] persistence+statistical (cross_sectional) — raw predictive strength too weak to clear the FDR screen [p_single
-- ×4 — [PASS] interaction+intx_127f489e+intx_19da4d06+intx_3c9936f1+intx_423d0139+intx_54b0e915+intx_5fc6b932+intx_7d2fa564+
 - ×4 — [PASS] interaction+intx_086656f5+intx_127f489e+intx_19da4d06+intx_207b803f+intx_3c9936f1+intx_423d0139+intx_534e97a9+
-- ×3 — [PASS] interaction+intx_127f489e+intx_19da4d06+intx_3c9936f1+intx_423d0139+intx_4795934c+intx_4b97242d+intx_5fc6b932+
+- ×3 — [PASS] interaction+intx_027d6108+intx_127f489e+intx_19da4d06+intx_20b37c49+intx_423d0139+intx_534e97a9+intx_54f2d978+
 
 ---
 
